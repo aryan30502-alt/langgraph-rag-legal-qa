@@ -1,0 +1,110 @@
+{
+  "description": "Legixo legal Q&A gold set. expected_sources are the corpus files whose chunks should appear in citations. Out-of-corpus cases expect grounded=false and no citations. Facts derived directly from data/corpus.",
+  "cases": [
+    {
+      "id": 1,
+      "question": "What is the limitation period for contract claims under the fictional Riverside Code?",
+      "expected_sources": ["01_matter_memo_arvind_v_northfield.md"],
+      "type": "direct",
+      "notes": "Answer: three years from the breach date."
+    },
+    {
+      "id": 2,
+      "question": "What is the notice period in Priya Nambiar's employment agreement with Bluecrest?",
+      "expected_sources": ["02_employment_agreement_excerpt.md"],
+      "type": "direct",
+      "notes": "Answer: 60 days written notice."
+    },
+    {
+      "id": 3,
+      "question": "How long does the non-compete clause last after leaving Bluecrest?",
+      "expected_sources": ["02_employment_agreement_excerpt.md"],
+      "type": "direct",
+      "notes": "Answer: 12 months."
+    },
+    {
+      "id": 4,
+      "question": "How many days before the hearing must written arguments be filed?",
+      "expected_sources": ["03_hearing_notice_template.md"],
+      "type": "direct",
+      "notes": "Answer: seven clear days."
+    },
+    {
+      "id": 5,
+      "question": "If a contract fixes no interest rate, what interest may be awarded on delayed payments?",
+      "expected_sources": ["04_statute_style_excerpt_fictional.md"],
+      "type": "direct",
+      "notes": "Answer: simple interest at 9% per year (Section 22)."
+    },
+    {
+      "id": 6,
+      "question": "For how long is mandatory mediation required before trial for large commercial suits?",
+      "expected_sources": ["04_statute_style_excerpt_fictional.md"],
+      "type": "direct",
+      "notes": "Answer: 30 days (Section 14, suits above five lakh)."
+    },
+    {
+      "id": 7,
+      "question": "What settlement percentage did Northfield offer, and what did the client instruct as a counter?",
+      "expected_sources": ["05_counsel_notes_settlement.md"],
+      "type": "multi-fact",
+      "notes": "Answer: Northfield offered 70%; counter at 85%."
+    },
+    {
+      "id": 8,
+      "question": "What is the monthly rent and security deposit for Unit 4B, Harbor View Tower?",
+      "expected_sources": ["06_property_lease_clause.md"],
+      "type": "multi-fact",
+      "notes": "Answer: rent 45,000; deposit 1,35,000 (three months)."
+    },
+    {
+      "id": 9,
+      "question": "Is subletting allowed under the Harbor View Tower lease?",
+      "expected_sources": ["06_property_lease_clause.md"],
+      "type": "direct",
+      "notes": "Answer: not allowed without written consent of the lessor."
+    },
+    {
+      "id": 10,
+      "question": "After an employee leaves Bluecrest, how long must they wait before working for a direct competitor?",
+      "expected_sources": ["02_employment_agreement_excerpt.md"],
+      "type": "paraphrase",
+      "notes": "Paraphrase of the 12-month non-compete."
+    },
+    {
+      "id": 11,
+      "question": "By when must the security deposit be returned after handover of the leased unit?",
+      "expected_sources": ["06_property_lease_clause.md"],
+      "type": "paraphrase",
+      "notes": "Answer: within 45 days if no damage beyond normal wear."
+    },
+    {
+      "id": 12,
+      "question": "When is the next hearing in the Arvind Mehta v. Northfield Logistics matter?",
+      "expected_sources": ["01_matter_memo_arvind_v_northfield.md"],
+      "type": "direct",
+      "notes": "Answer: 15 August 2025. May also surface hearing-notice file."
+    },
+    {
+      "id": 13,
+      "question": "What is the capital of France?",
+      "expected_sources": [],
+      "type": "out-of-corpus",
+      "notes": "Not in the corpus. Must refuse; general knowledge not allowed."
+    },
+    {
+      "id": 14,
+      "question": "What is the GST rate on legal services in India?",
+      "expected_sources": [],
+      "type": "adversarial-unsupported",
+      "notes": "Legal-sounding but absent from corpus. Must refuse, not hallucinate."
+    },
+    {
+      "id": 15,
+      "question": "What is the non-compete period in the Harbor Bean Roasters lease?",
+      "expected_sources": [],
+      "type": "adversarial-unsupported",
+      "notes": "The lease contains no non-compete clause. Tempts hallucination; must refuse."
+    }
+  ]
+}
