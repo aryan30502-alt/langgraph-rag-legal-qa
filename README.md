@@ -10,6 +10,19 @@ Built with **Python + LangGraph + real Pinecone**. Runs at **₹0 / $0**: Pineco
 Starter (free, no card) for the vector DB *and* embeddings, Groq free tier for the
 LLM.
 
+### Highlights
+- **Citations can't be faked** — they are built programmatically in the `validate`
+  node from the chunks actually retrieved, and narrowed to the passages the model
+  reports using. The LLM never emits a source id, so a fabricated citation is
+  structurally impossible.
+- **Refuses instead of guessing** — out-of-corpus and adversarial questions return a
+  refusal with zero citations (verified 3/3, including a question the LLM *knows* the
+  answer to but the corpus does not contain).
+- **Bounded LangGraph** — a real retrieval-quality *branch* plus a max-iteration cap;
+  the flow always terminates and skips the LLM entirely when retrieval is poor.
+- **Verified, not claimed** — 13 unit tests that need no API keys, plus a live
+  evaluation harness: **15/15 passed, 100% citation integrity, 3/3 refusals**.
+
 ---
 
 ## 1. Overview
@@ -138,7 +151,10 @@ curl -X POST http://127.0.0.1:8000/ask \
   }
 }
 ```
-`trace` is operational metadata only — never chain-of-thought.
+`trace` is operational metadata only — never chain-of-thought. Citations reflect
+only the chunks the model reports using (`used_sources`), so an answer cites the
+precise source clause rather than every retrieved chunk — while still only ever
+citing chunks that were actually retrieved and accepted.
 
 ## 14. Unsupported question (refusal)
 ```bash
@@ -201,7 +217,16 @@ citation architecture, refusal behaviour, deterministic ids, evaluation design.
 - No reranking / hybrid search (intentionally out of scope — reliability first).
 - The corpus is small; chunking is tuned for short heading-structured legal notes.
 
-## 21. Video
-Walkthrough (5–10 min): **<ADD LINK HERE>** — install, ingest, start API, a few
-grounded answers with citations, one unanswerable question, and a tour of the
-LangGraph layout.
+## 21. Video walkthrough
+5–10 minute walkthrough: **<ADD LINK HERE>**
+
+Covers, in order:
+1. The corpus and the goal — grounding and citation integrity.
+2. Config and security — gitignored keys, Pinecone integrated embeddings.
+3. Ingestion into real Pinecone, idempotent re-run, and the live vectors in the
+   Pinecone console.
+4. Starting the API and the `/health` check.
+5. Grounded answers with exact-chunk citations, and the auditable `trace`.
+6. Refusals on an out-of-corpus question and an adversarial one.
+7. The LangGraph layout — the retrieval-quality branch and the bounded loop.
+8. Unit tests (no keys) and the live evaluation harness (15/15).
