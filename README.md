@@ -218,7 +218,7 @@ citation architecture, refusal behaviour, deterministic ids, evaluation design.
 - The corpus is small; chunking is tuned for short heading-structured legal notes.
 
 ## 21. Video walkthrough
-5–10 minute walkthrough: **<ADD LINK HERE>**
+5–10 minute walkthrough: **https://looped.video/r/rec_3e2e162236902e5a691729dc**
 
 Covers, in order:
 1. The corpus and the goal — grounding and citation integrity.
