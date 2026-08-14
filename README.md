@@ -192,9 +192,10 @@ Pinecone integrated embeddings, deterministic gate threshold, programmatic
 citation architecture, refusal behaviour, deterministic ids, evaluation design.
 
 ## 20. Limitations
-- `SCORE_THRESHOLD` (0.35) is a sensible default but not yet calibrated against
-  live `llama-text-embed-v2` scores — tune it if a supported question is wrongly
-  refused.
+- `SCORE_THRESHOLD` is set to `0.25`, calibrated against live `llama-text-embed-v2`
+  cosine scores on this corpus (relevant fact chunks land ~0.28–0.55). The gate is
+  a cheap recall-oriented pre-filter; the LLM grounding step is the final arbiter
+  and refuses when accepted chunks do not actually contain the answer.
 - Free tiers have rate limits (Groq ~30 req/min); fine for this workload, not
   production traffic.
 - No reranking / hybrid search (intentionally out of scope — reliability first).

@@ -1,10 +1,19 @@
 # Implementation State
 
 ## Current Status
-Code-complete. Unit tests pass locally (12/12, no secrets). Live path (real
-Pinecone ingest + `/ask` + eval) NOT yet run here — requires the user's free
-Pinecone + Groq keys. Build + unit-test path is VERIFIED; live path is PENDING
-user keys.
+Code-complete AND live-verified end to end (2026-08-14). Unit tests 12/12 (no
+secrets). Real Pinecone ingest, `/health`, `/ask`, and the evaluation harness all
+run green against live Pinecone (integrated inference) + Groq. Eval: 15/15 passed,
+source-hit 100% (12/12), citation-integrity 100% (15/15), unsupported-refusal 3/3.
+
+Two issues surfaced and fixed during the live run:
+1. `pinecone==5.4.2` lacked integrated inference (`create_index_for_model` /
+   `upsert_records` / text `search`). Pinned to `pinecone==7.3.0`; the deprecated
+   `pinecone-plugin-inference` must not be installed alongside it.
+2. `SCORE_THRESHOLD=0.35` was uncalibrated and wrongly refused the notice-period
+   question (its answer chunk scores ~0.30). Recalibrated to `0.25`; relevant
+   fact chunks land ~0.28–0.55, and the LLM grounding step still refuses
+   unsupported queries that pass the gate.
 
 ## Assignment Requirements
 - [x] Python 3.10+ (built/tested on 3.11.5)
@@ -39,19 +48,22 @@ loader → chunker → Pinecone integrated upsert (ingest).
 Finalising docs + git history. No code blockers.
 
 ## Known Issues
-- `SCORE_THRESHOLD=0.35` is a reasonable default but UNCALIBRATED against real
-  `llama-text-embed-v2` scores. Recommend confirming after first live ingest.
-- Live integration (real Pinecone/Groq) not exercised in this environment (no
-  keys). Logic is unit-tested with fakes.
+- Over-citation: because citations are built from ALL accepted chunks, a few
+  answers cite sibling chunks from the same document that the answer did not
+  strictly use (e.g. #1, #12). Every citation is a REAL retrieved+accepted chunk
+  (never fabricated); tightening to only the chunks the LLM used is optional polish.
+- Free tiers rate-limit (Groq ~30 req/min) — fine for this workload.
 
 ## Last Verified
-- 2026-08-13: `pytest` → 12 passed. Chunk preview → 16 chunks, correct headings.
-- Dependencies install cleanly into `.venv` (exit 0).
+- 2026-08-14 (LIVE): ingest → 6 docs / 16 chunks / 16 vectors; index stats confirm
+  16 vectors in namespace `default`. `/health` 200. `/ask` grounded+cited on
+  supported Qs, refused on out-of-corpus + adversarial. `eval.run_eval` → 15/15.
+- 2026-08-14: `pytest` → 12 passed after recalibration.
 
 ## Next Action
-User: create free Pinecone + Groq keys → `.env` → `python -m scripts.ingest` →
-start server → `python -m eval.run_eval`. Then calibrate `SCORE_THRESHOLD` if any
-supported case is wrongly refused.
+Record the 5–10 min video (install → ingest → start API → curl a few grounded
+answers with citations → one refusal → LangGraph tour), add the link to README §21,
+push to GitHub, submit the repo link.
 
 ## Commands
 See CLAUDE.md "Key commands" and README.

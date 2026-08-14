@@ -30,7 +30,11 @@ class Settings(BaseSettings):
 
     # --- Retrieval / graph tuning ---
     top_k: int = 5
-    score_threshold: float = 0.35
+    # Calibrated against real llama-text-embed-v2 cosine scores on this corpus:
+    # relevant fact chunks land ~0.28-0.55, unsupported queries top out ~0.38 but
+    # are then refused by the LLM grounding step. The gate is a cheap pre-filter;
+    # the LLM is the final grounding arbiter. See docs/QA_STATUS.md.
+    score_threshold: float = 0.25
     min_results: int = 1
     max_iterations: int = 2
 

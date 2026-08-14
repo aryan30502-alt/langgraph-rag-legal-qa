@@ -8,8 +8,11 @@ python-dotenv==1.0.1
 # LangGraph workflow
 langgraph==0.2.61
 
-# Real Pinecone (hosted vector DB + integrated inference embeddings)
-pinecone==5.4.2
+# Real Pinecone (hosted vector DB + integrated inference embeddings).
+# 7.x is required: integrated inference (create_index_for_model / upsert_records /
+# text search) is not available in 5.x. Do NOT install pinecone-plugin-inference —
+# that plugin is deprecated and its features are built into pinecone>=6.
+pinecone==7.3.0
 
 # LLM client (OpenAI-compatible; points at Groq by default)
 openai==1.59.6

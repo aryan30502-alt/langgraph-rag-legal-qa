@@ -26,14 +26,21 @@ Coverage:
 `chunk_documents` → 16 chunks, each with a meaningful section heading; smallest
 useful section preserved separately (e.g. "Subletting", "Next hearing").
 
-## Integration / live tests — PENDING user keys
-NOT yet run in this environment (no Pinecone/Groq keys present). To be executed
-by the user:
-- [ ] `python -m scripts.ingest` → expect 6 docs / 16 chunks / 16 vectors upserted
-- [ ] `/health` → 200
-- [ ] `/ask` on ≥3 supported questions → grounded, correct citations
-- [ ] `/ask` on ≥2 out-of-corpus questions → refusal, no citations
-- [ ] `python -m eval.run_eval` → real pass/fail summary
+## Integration / live tests — VERIFIED 2026-08-14 (real Pinecone + Groq)
+- [x] `python -m scripts.ingest` → 6 docs / 16 chunks / 16 vectors upserted
+- [x] `describe_index_stats` → total_vector_count=16, namespace `default` = 16
+- [x] `/health` → 200
+- [x] `/ask` on supported questions → grounded, correct citations (e.g. notice
+      period → "60 days", rent/deposit → ₹45,000 / ₹1,35,000, non-compete → 12 months)
+- [x] `/ask` on out-of-corpus ("capital of France") + adversarial ("GST rate",
+      "Harbor Bean Roasters non-compete") → refused, zero citations
+- [x] `python -m eval.run_eval` → **15/15 passed**; source-hit 100% (12/12);
+      citation-integrity 100% (15/15); unsupported-refusal 3/3
+
+## Fixes applied during live run
+- `pinecone` 5.4.2 → 7.3.0 (integrated inference API); removed deprecated
+  `pinecone-plugin-inference`.
+- `SCORE_THRESHOLD` 0.35 → 0.25 (calibrated to real `llama-text-embed-v2` scores).
 
 ## Citation integrity
 Enforced structurally: citations are built from retrieved metadata in `validate`;
@@ -45,5 +52,6 @@ citations and grounded answers cite only accepted (above-threshold) chunks.
 logs, or docs. (Full scan run at finalisation — see README / git.)
 
 ## Remaining issues
-- `SCORE_THRESHOLD` uncalibrated vs real embedding scores (default 0.35).
-- Live end-to-end run outstanding (needs free keys).
+- Minor over-citation on a few answers (cites sibling chunks from the correct
+  document). All citations are real accepted chunks; not fabricated. Optional polish.
+- Only outstanding submission task: record + link the walkthrough video.
