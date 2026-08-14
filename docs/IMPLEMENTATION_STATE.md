@@ -48,10 +48,9 @@ loader → chunker → Pinecone integrated upsert (ingest).
 Finalising docs + git history. No code blockers.
 
 ## Known Issues
-- Over-citation: because citations are built from ALL accepted chunks, a few
-  answers cite sibling chunks from the same document that the answer did not
-  strictly use (e.g. #1, #12). Every citation is a REAL retrieved+accepted chunk
-  (never fabricated); tightening to only the chunks the LLM used is optional polish.
+- None blocking. Citations are now narrowed to the passages the LLM reports using
+  (`used_sources`), falling back to all accepted chunks if it names none — so the
+  earlier over-citation on #1/#12 is resolved while keeping fabrication impossible.
 - Free tiers rate-limit (Groq ~30 req/min) — fine for this workload.
 
 ## Last Verified

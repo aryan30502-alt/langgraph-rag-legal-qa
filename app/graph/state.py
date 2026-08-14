@@ -23,6 +23,7 @@ class GraphState(TypedDict, total=False):
     answer: str
     grounded: bool
     citations: List[Citation]
+    used_indices: List[int]  # 0-based positions into accepted_chunks the LLM used
 
     # control
     iterations: int

@@ -62,6 +62,26 @@ def test_sufficient_path_produces_grounded_answer_with_real_citations():
     assert out["retrieval_status"] == "sufficient"
 
 
+def test_used_sources_narrows_citations_to_the_chunk_the_llm_used():
+    # Three accepted (above-threshold) chunks from the same document.
+    chunks = [
+        _chunk("02::chunk-0000", "02_employment_agreement_excerpt.md", 0.50, heading="Header"),
+        _chunk("02::chunk-0001", "02_employment_agreement_excerpt.md", 0.40, heading="Notice period"),
+        _chunk("02::chunk-0002", "02_employment_agreement_excerpt.md", 0.36, heading="Non-compete"),
+    ]
+    store = FakeStore(chunks)
+    # Model reports it used only passage [2] (the notice-period chunk).
+    llm = FakeLLM(LLMResult(can_answer=True, answer="60 days.", used_sources=[2]))
+    graph = build_graph(store, llm, _settings())
+
+    out = graph.invoke({"question": "notice period?", "graph_path": []})
+
+    assert out["grounded"] is True
+    ids = {c.chunk_id for c in out["citations"]}
+    # only the chunk the LLM used is cited — not the sibling header/non-compete chunks
+    assert ids == {"02::chunk-0001"}
+
+
 def test_insufficient_retrieval_refuses_without_citations():
     chunks = [_chunk("x::chunk-0000", "x.md", 0.05)]  # everything below threshold
     store = FakeStore(chunks)

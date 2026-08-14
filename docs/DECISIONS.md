@@ -29,18 +29,25 @@ namespace (`default`). Index auto-created via `create_index_for_model` on first
 ingest.
 
 ## Retrieval threshold — deterministic gate, not "ask the LLM if good"
-The quality gate is a deterministic score threshold (`SCORE_THRESHOLD`, default
-0.35) plus a minimum accepted-count (`MIN_RESULTS`). Deterministic gating is
-cheaper, reproducible, and testable, and it is what stops out-of-corpus questions:
-if nothing clears the bar, the LLM is never invoked. The threshold is a config
-value and should be calibrated against real scores after the first live ingest
-(see QA_STATUS.md).
+The quality gate is a deterministic score threshold (`SCORE_THRESHOLD`, `0.25`)
+plus a minimum accepted-count (`MIN_RESULTS`). Deterministic gating is cheaper,
+reproducible, and testable, and it is what stops obviously out-of-corpus questions:
+if nothing clears the bar, the LLM is never invoked. The threshold was calibrated
+against real `llama-text-embed-v2` cosine scores on this corpus (relevant chunks
+land ~0.28–0.55); it is recall-oriented, with the LLM grounding step as the final
+arbiter for anything marginal that clears the gate (see QA_STATUS.md).
 
 ## Citation architecture — programmatic, LLM is not trusted
 Citations are constructed in the `validate` node from the chunks actually
 retrieved and accepted for the request. The LLM only writes prose; it never emits
 source filenames or chunk ids. This makes fake citations structurally impossible
 and guarantees every citation maps to a real retrieved vector.
+
+For precision, the model returns `used_sources` — the passage numbers it relied
+on — and `validate` narrows citations to just those accepted chunks (falling back
+to all accepted chunks if the model names none). This is purely a NARROWING step:
+because it can only select from already-accepted chunks, the model still cannot
+introduce a fabricated citation.
 
 ## Refusal behaviour
 Two independent guards: (1) insufficient retrieval → refuse before calling the

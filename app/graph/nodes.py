@@ -72,10 +72,15 @@ def make_generate(llm: LLMClient) -> NodeFn:
             for c in accepted
         ]
         result = llm.generate(question, blocks)
+        # Map the model's 1-based passage numbers to 0-based positions in accepted,
+        # dropping anything out of range. These only NARROW citations to the chunks
+        # actually used; they can never introduce a chunk that wasn't accepted.
+        used_indices = [n - 1 for n in result.used_sources if 1 <= n <= len(accepted)]
         return {
             "answer": result.answer if result.can_answer else "",
             # Tentative; validate() confirms grounding and attaches citations.
             "grounded": bool(result.can_answer and result.answer),
+            "used_indices": used_indices,
             "iterations": state.get("iterations", 0) + 1,
             "graph_path": _append_path(state, "generate"),
         }
@@ -95,10 +100,19 @@ def make_validate() -> NodeFn:
         accepted: List[RetrievedChunk] = state.get("accepted_chunks", [])
         answered = bool(state.get("grounded") and state.get("answer"))
 
+        # Prefer the chunks the LLM said it used, to keep citations precise. Fall
+        # back to all accepted chunks if the model named none (or none were valid),
+        # so a grounded answer never loses its citations. Either way every citation
+        # is a real accepted chunk — the model cannot introduce a fabricated one.
+        used = state.get("used_indices") or []
+        cited_chunks = [accepted[i] for i in used if 0 <= i < len(accepted)]
+        if not cited_chunks:
+            cited_chunks = accepted
+
         # Programmatic citations from real retrieved metadata, de-duplicated.
         seen = set()
         citations: List[Citation] = []
-        for c in accepted:
+        for c in cited_chunks:
             key = (c.source_file, c.chunk_id)
             if key in seen:
                 continue

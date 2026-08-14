@@ -52,6 +52,6 @@ citations and grounded answers cite only accepted (above-threshold) chunks.
 logs, or docs. (Full scan run at finalisation — see README / git.)
 
 ## Remaining issues
-- Minor over-citation on a few answers (cites sibling chunks from the correct
-  document). All citations are real accepted chunks; not fabricated. Optional polish.
+- None blocking. Over-citation resolved via `used_sources` narrowing (verified:
+  #1 and #12 now return a single, correct citation; eval still 15/15).
 - Only outstanding submission task: record + link the walkthrough video.
