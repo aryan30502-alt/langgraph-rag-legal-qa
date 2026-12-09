@@ -16,7 +16,7 @@ class Settings(BaseSettings):
 
     # --- Pinecone (real hosted vector DB + integrated inference embeddings) ---
     pinecone_api_key: str = ""
-    pinecone_index_name: str = "legixo-legal-qa"
+    pinecone_index_name: str = "legal-qa"
     pinecone_namespace: str = "default"
     pinecone_cloud: str = "aws"
     pinecone_region: str = "us-east-1"

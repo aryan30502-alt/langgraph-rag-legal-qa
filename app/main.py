@@ -16,9 +16,9 @@ from app.graph.graph import build_default_graph
 from app.graph.state import GraphState
 from app.schemas import AskRequest, AskResponse, Citation, HealthResponse, Trace
 
-logger = logging.getLogger("legixo")
+logger = logging.getLogger("legal_qa")
 
-app = FastAPI(title="Legixo Legal Q&A API", version="1.0.0")
+app = FastAPI(title="Legal Q&A API", version="1.0.0")
 
 # Compile the graph once at import time; clients inside are lazy, so this does
 # not require secrets until a request actually hits Pinecone / the LLM.

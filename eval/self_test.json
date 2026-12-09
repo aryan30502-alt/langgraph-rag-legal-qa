@@ -1,5 +1,5 @@
 {
-  "description": "Legixo legal Q&A gold set. expected_sources are the corpus files whose chunks should appear in citations. Out-of-corpus cases expect grounded=false and no citations. Facts derived directly from data/corpus.",
+  "description": "Legal Q&A gold set. expected_sources are the corpus files whose chunks should appear in citations. Out-of-corpus cases expect grounded=false and no citations. Facts derived directly from data/corpus.",
   "cases": [
     {
       "id": 1,

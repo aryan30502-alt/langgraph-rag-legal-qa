@@ -1,4 +1,4 @@
-# Legixo — Legal Q&A API
+# Legal Q&A API
 
 A small, grounded Q&A HTTP API over a corpus of fictional legal-style documents.
 Ask a question → the system searches Pinecone, checks retrieval quality, and
@@ -108,7 +108,7 @@ Ingestion complete
 Documents:        6
 Chunks:           16
 Vectors upserted: 16
-Index:            legixo-legal-qa
+Index:            legal-qa
 Namespace:        default
 Embedding model:  llama-text-embed-v2 (Pinecone integrated inference)
 ```
@@ -123,7 +123,7 @@ uvicorn app.main:app --port 8000
 curl http://127.0.0.1:8000/health
 ```
 ```json
-{"status":"ok","index":"legixo-legal-qa","namespace":"default",
+{"status":"ok","index":"legal-qa","namespace":"default",
  "llm_model":"llama-3.3-70b-versatile","embed_model":"llama-text-embed-v2"}
 ```
 `/health` never calls the LLM.

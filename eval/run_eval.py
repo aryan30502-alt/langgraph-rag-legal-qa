@@ -95,7 +95,7 @@ def evaluate() -> int:
             )
 
     total = len(cases)
-    print("\nLegixo RAG Evaluation")
+    print("\nLegal Q&A RAG Evaluation")
     print("---------------------")
     for r in rows:
         mark = "PASS" if r["ok"] else "FAIL"
