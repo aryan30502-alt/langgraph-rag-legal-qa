@@ -230,3 +230,7 @@ Covers, in order:
 6. Refusals on an out-of-corpus question and an adversarial one.
 7. The LangGraph layout — the retrieval-quality branch and the bounded loop.
 8. Unit tests (no keys) and the live evaluation harness (15/15).
+
+---
+
+© 2026 Aryan Sharma. All rights reserved. See [LICENSE](LICENSE).
